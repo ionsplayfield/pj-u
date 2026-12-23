@@ -33,7 +33,7 @@ P.J. U copies six things from a real university:
 
 ## Quick start
 
-Open a new chat in Claude, ChatGPT or Gemini and paste this:
+You don't need to download anything or know any code. Open a new chat in Claude, ChatGPT or Gemini and paste this:
 
 ```
 Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.
