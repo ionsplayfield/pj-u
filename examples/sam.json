@@ -1,0 +1,476 @@
+{
+  "kit": "personal-university",
+  "version": 1,
+  "university": {
+    "name": "Sam's university",
+    "motto": "Three classes a week. Counted like the gym.",
+    "color": "#1f3a5f"
+  },
+  "learner": {
+    "name": "Sam",
+    "goal": "Move from retail management into a junior data analyst job.",
+    "thesis": "A public dashboard of local bus delays, built in Python, with a two-page write-up.",
+    "start": "2026-12-01",
+    "end": "2027-06-30",
+    "hoursPerWeek": 4,
+    "when": "Mon and Wed evenings, Sat morning"
+  },
+  "rules": {
+    "weekTarget": 3
+  },
+  "groups": [
+    {
+      "id": "core",
+      "title": "Core path",
+      "about": "In order, one live course at a time."
+    },
+    {
+      "id": "elective",
+      "title": "Electives",
+      "about": "Deeper courses for after graduation."
+    },
+    {
+      "id": "minor",
+      "title": "Minors",
+      "about": "Beside the major. Nothing booked yet."
+    },
+    {
+      "id": "breadth",
+      "title": "Breadth",
+      "about": "Study outside the major."
+    },
+    {
+      "id": "parked",
+      "title": "Parked",
+      "about": "Kept on file for later."
+    }
+  ],
+  "terms": [
+    {
+      "id": "2026-12",
+      "name": "December",
+      "about": "Python basics"
+    },
+    {
+      "id": "2027-01",
+      "name": "January",
+      "about": "SQL for analysis"
+    },
+    {
+      "id": "2027-02",
+      "name": "February",
+      "about": "Statistics you will actually use"
+    },
+    {
+      "id": "2027-03",
+      "name": "March",
+      "about": "Data wrangling with pandas"
+    },
+    {
+      "id": "2027-04",
+      "name": "April",
+      "about": "Charts and dashboards"
+    },
+    {
+      "id": "2027-05",
+      "name": "May to June",
+      "about": "Build and publish the dashboard"
+    }
+  ],
+  "courses": [
+    {
+      "id": "py1",
+      "title": "Python basics",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "live",
+      "order": 1,
+      "hours": 30,
+      "url": "https://www.py4e.com/",
+      "source": "Python for Everybody, a free intro course with videos and exercises.",
+      "goal": "You can write a short script that reads a file, loops over it and prints a summary.",
+      "next": "Lesson on loops, then exercise set 3.",
+      "progress": 0.55,
+      "notes": [
+        "Writing my own functions is the hard part. Practise one small function before each class."
+      ]
+    },
+    {
+      "id": "sql1",
+      "title": "SQL for analysis",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "term",
+      "term": "2027-01",
+      "order": 2,
+      "hours": 20,
+      "url": "https://sqlbolt.com/",
+      "source": "SQLBolt, short interactive SQL lessons.",
+      "goal": "You can join two tables and group the result without looking it up."
+    },
+    {
+      "id": "stats1",
+      "title": "Statistics and probability",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "term",
+      "term": "2027-02",
+      "order": 3,
+      "hours": 25,
+      "url": "https://www.khanacademy.org/math/statistics-probability",
+      "source": "Khan Academy statistics units.",
+      "goal": "You can explain a mean, a median, a spread and a confidence interval in plain words."
+    },
+    {
+      "id": "pandas1",
+      "title": "Data wrangling with pandas",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "term",
+      "term": "2027-03",
+      "order": 4,
+      "hours": 15,
+      "url": "https://www.kaggle.com/learn/pandas",
+      "source": "Kaggle Learn, pandas course.",
+      "goal": "You can clean a messy CSV and reshape it for a chart."
+    },
+    {
+      "id": "viz1",
+      "title": "Data visualization",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "term",
+      "term": "2027-04",
+      "order": 5,
+      "hours": 15,
+      "url": "https://www.kaggle.com/learn/data-visualization",
+      "source": "Kaggle Learn, data visualization course.",
+      "goal": "You can pick the right chart for a question and label it so a stranger understands it."
+    },
+    {
+      "id": "thesis",
+      "title": "Thesis: bus delays dashboard",
+      "group": "core",
+      "area": "Data analysis",
+      "status": "term",
+      "term": "2027-05",
+      "order": 6,
+      "hours": 40,
+      "source": "Your own project, using open transport data for your city.",
+      "goal": "The dashboard is online and the write-up is published."
+    },
+    {
+      "id": "ml1",
+      "title": "Intro to machine learning",
+      "group": "elective",
+      "area": "Data analysis",
+      "status": "later",
+      "order": 7,
+      "hours": 10,
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "source": "Kaggle Learn, intro to machine learning."
+    },
+    {
+      "id": "sheets1",
+      "title": "Spreadsheet modeling",
+      "group": "minor",
+      "area": "Spreadsheets",
+      "status": "later",
+      "order": 1,
+      "hours": 10,
+      "source": "Any free spreadsheet course that covers lookups and pivot tables."
+    },
+    {
+      "id": "story1",
+      "title": "Writing about data",
+      "group": "minor",
+      "area": "Data storytelling",
+      "status": "later",
+      "order": 1,
+      "hours": 8,
+      "source": "Read three good data articles a week and rewrite one chart caption."
+    },
+    {
+      "id": "econ1",
+      "title": "Basic economics",
+      "group": "breadth",
+      "status": "later",
+      "order": 1,
+      "hours": 12,
+      "source": "Any free intro economics lecture series."
+    },
+    {
+      "id": "cloud1",
+      "title": "Cloud data tools",
+      "group": "parked",
+      "status": "parked",
+      "order": 1,
+      "hours": 20,
+      "source": "Comes back once the first job is landed."
+    }
+  ],
+  "modules": [
+    {
+      "id": "m-py-1",
+      "term": "2026-12",
+      "order": 1,
+      "title": "Variables and types",
+      "done": true,
+      "doneOn": "2026-12-07"
+    },
+    {
+      "id": "m-py-2",
+      "term": "2026-12",
+      "order": 2,
+      "title": "Conditionals",
+      "done": true,
+      "doneOn": "2026-12-14"
+    },
+    {
+      "id": "m-py-3",
+      "term": "2026-12",
+      "order": 3,
+      "title": "Loops",
+      "done": false
+    },
+    {
+      "id": "m-py-4",
+      "term": "2026-12",
+      "order": 4,
+      "title": "Functions",
+      "done": false
+    },
+    {
+      "id": "m-sql-1",
+      "term": "2027-01",
+      "order": 1,
+      "title": "Select and filter",
+      "done": false
+    },
+    {
+      "id": "m-sql-2",
+      "term": "2027-01",
+      "order": 2,
+      "title": "Joins",
+      "done": false
+    },
+    {
+      "id": "m-sql-3",
+      "term": "2027-01",
+      "order": 3,
+      "title": "Group by",
+      "done": false
+    },
+    {
+      "id": "m-st-1",
+      "term": "2027-02",
+      "order": 1,
+      "title": "Describing data",
+      "done": false
+    },
+    {
+      "id": "m-st-2",
+      "term": "2027-02",
+      "order": 2,
+      "title": "Probability",
+      "done": false
+    },
+    {
+      "id": "m-st-3",
+      "term": "2027-02",
+      "order": 3,
+      "title": "Sampling and confidence",
+      "done": false
+    },
+    {
+      "id": "m-pd-1",
+      "term": "2027-03",
+      "order": 1,
+      "title": "Reading and cleaning",
+      "done": false
+    },
+    {
+      "id": "m-pd-2",
+      "term": "2027-03",
+      "order": 2,
+      "title": "Grouping and reshaping",
+      "done": false
+    },
+    {
+      "id": "m-vz-1",
+      "term": "2027-04",
+      "order": 1,
+      "title": "Choosing a chart",
+      "done": false
+    },
+    {
+      "id": "m-vz-2",
+      "term": "2027-04",
+      "order": 2,
+      "title": "A first dashboard",
+      "done": false
+    },
+    {
+      "id": "m-th-1",
+      "term": "2027-05",
+      "order": 1,
+      "title": "Get and clean the data",
+      "done": false
+    },
+    {
+      "id": "m-th-2",
+      "term": "2027-05",
+      "order": 2,
+      "title": "Build the dashboard",
+      "done": false
+    },
+    {
+      "id": "m-th-3",
+      "term": "2027-05",
+      "order": 3,
+      "title": "Write it up and publish",
+      "done": false
+    }
+  ],
+  "classes": [
+    {
+      "id": "2026-12-14-py",
+      "date": "2026-12-14",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: conditionals, part 2",
+      "short": "Conditionals",
+      "course": "py1"
+    },
+    {
+      "id": "2026-12-16-py",
+      "date": "2026-12-16",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: exercise set 2",
+      "short": "Set 2",
+      "course": "py1"
+    },
+    {
+      "id": "2026-12-19-py",
+      "date": "2026-12-19",
+      "start": "10:00",
+      "end": "11:30",
+      "title": "Python: loops, part 1",
+      "short": "Loops 1",
+      "course": "py1"
+    },
+    {
+      "id": "2026-12-21-py",
+      "date": "2026-12-21",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: loops, part 1 (again)",
+      "short": "Loops 1",
+      "course": "py1"
+    },
+    {
+      "id": "2026-12-23-py",
+      "date": "2026-12-23",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: loops, part 2",
+      "short": "Loops 2",
+      "course": "py1",
+      "url": "https://www.py4e.com/",
+      "todo": "Watch the loops lesson, then try the first three exercises."
+    },
+    {
+      "id": "2026-12-26-py",
+      "date": "2026-12-26",
+      "start": "10:00",
+      "end": "11:30",
+      "title": "Python: exercise set 3",
+      "short": "Set 3",
+      "course": "py1",
+      "todo": "Do the set without looking at the answers first."
+    },
+    {
+      "id": "2026-12-28-py",
+      "date": "2026-12-28",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: functions, part 1",
+      "short": "Functions 1",
+      "course": "py1"
+    },
+    {
+      "id": "2026-12-30-py",
+      "date": "2026-12-30",
+      "start": "19:00",
+      "end": "20:00",
+      "title": "Python: functions, part 2",
+      "short": "Functions 2",
+      "course": "py1"
+    },
+    {
+      "id": "2027-01-02-py",
+      "date": "2027-01-02",
+      "start": "10:00",
+      "end": "11:30",
+      "title": "Python: final exercise set",
+      "short": "Final set",
+      "course": "py1"
+    }
+  ],
+  "marks": {
+    "2026-12-14-py": {
+      "mark": "in",
+      "at": "2026-12-14T20:05:00Z"
+    },
+    "2026-12-16-py": {
+      "mark": "watch",
+      "at": "2026-12-16T20:10:00Z"
+    },
+    "2026-12-19-py": {
+      "mark": "missed",
+      "at": "2026-12-20T09:00:00Z"
+    },
+    "2026-12-21-py": {
+      "mark": "in",
+      "at": "2026-12-21T20:02:00Z"
+    }
+  },
+  "checks": [
+    {
+      "id": "c1",
+      "course": "py1",
+      "title": "Exercise set 1",
+      "result": "pass",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "c2",
+      "course": "py1",
+      "title": "Exercise set 2",
+      "result": "half",
+      "date": "2026-12-16",
+      "note": "Two of four done on the first try. Fixed with guidance."
+    },
+    {
+      "id": "c3",
+      "course": "py1",
+      "title": "Conditionals check questions",
+      "result": "pass",
+      "date": "2026-12-14"
+    }
+  ],
+  "reviews": [
+    {
+      "course": "py1",
+      "url": "https://www.py4e.com/",
+      "subject": "Python basics",
+      "useful": 4,
+      "finished": false,
+      "hours": 14,
+      "level": "right",
+      "note": "Halfway. Exercises are the useful part.",
+      "date": "2026-12-21"
+    }
+  ]
+}
