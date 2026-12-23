@@ -4,6 +4,8 @@ Pajama University. You choose what to learn and how much time you have. An AI pl
 
 It runs in Claude, ChatGPT, Gemini, or with no AI at all. One web page shows your timetable, attendance, grades and transcript.
 
+![The P.J. U page for Sam, a made-up learner: this week's classes, grades and what's up next](docs/screenshot.png)
+
 Draft 0.3.
 
 ## What you get
@@ -24,10 +26,20 @@ P.J. U copies six things from a real university:
 - `catalog.md` is a starter list of courses by subject, checked by hand, with the cost marked.
 - `schema.md` describes `university.json`, the one file that holds your university.
 - `sync-task.md` is a daily check-in for AIs that can run on a schedule.
-- `claude/SKILL.md` packages the same instructions as a Claude skill.
+- `SKILL.md` lets the whole folder work as a Claude skill.
 - `examples/` has Sam, a made-up learner halfway through a data analyst program. Open `examples/sam.html` to see it.
 - `tools/build.py` puts a `university.json` into the page.
 - `CONTRIBUTING.md` and `.github/` cover reviews, resource reports and a weekly dead-link check.
+
+## Quick start
+
+Open a new chat in Claude, ChatGPT or Gemini and paste this:
+
+```
+Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.
+```
+
+The AI needs web access for this. If it can't open the link, use one of the setups below.
 
 ## Install
 
@@ -35,23 +47,23 @@ There is nothing to build. P.J. U is text files and one web page.
 
 1. Get the files. Press Code, then Download ZIP, and unzip it. Or run `git clone https://github.com/ionsplayfield/pj-u.git`.
 2. Open `examples/sam.html` in a browser to see a working example.
-3. Pick a setup below.
+3. Pick a setup below. If you use Claude, start there: it is the only setup where the page updates itself and your calendar stays in step. Elsewhere you copy and paste once a week.
 
 ### Claude, as a Project
 
 1. In Claude, make a new Project.
 2. Paste all of `PROMPT.md` into the Project instructions.
-3. Add `university.html`, `schema.md`, `catalog.md`, `sync-task.md` and `claude/SKILL.md` as Project files.
+3. Add `university.html`, `schema.md`, `catalog.md`, `sync-task.md` and `SKILL.md` as Project files.
 4. Start a chat and say "Set up my university."
 
 Claude asks the setup questions one at a time and suggests a program. Once you agree, it makes your page with its own private database. After that, its updates show on the page by themselves, and the marks you tap reach Claude. If your calendar is connected, it books your classes and keeps them in step when you move one. If it can run scheduled tasks, it checks in each day.
 
 ### Claude, as a skill
 
-1. Make a folder called `pj-u`.
-2. Put `claude/SKILL.md`, `PROMPT.md`, `schema.md`, `catalog.md`, `sync-task.md` and `university.html` in it.
-3. In the Claude apps, zip the folder and upload it as a skill in settings. In Claude Code, copy the folder to `~/.claude/skills/pj-u/`.
-4. In any chat, say "Set up my university."
+The repo folder is already a skill.
+
+1. In the Claude apps, upload the ZIP from step 1 as a skill in settings. In Claude Code, clone the repo into `~/.claude/skills/pj-u`.
+2. In any chat, say "Set up my university."
 
 ### ChatGPT or Gemini
 
