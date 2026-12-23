@@ -27,7 +27,7 @@ One JSON file holds the whole university. The page reads it, and the AI writes i
 |---|---|
 | `name` | Shown in the header, e.g. "Sam's university". |
 | `motto` | One line under the name. Optional. |
-| `color` | The header colour, as a hex code. Pick a dark one: the header text is white. |
+| `color` | The header color, as a hex code. Pick a dark one: the header text is white. |
 
 ## `learner`
 

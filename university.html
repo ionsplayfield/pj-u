@@ -279,7 +279,7 @@ function vHeader(){
  document.documentElement.style.setProperty("--cl",safeColor(u.color));
  const name=u.name||(l.name?l.name+"'s university":"Personal university");
  document.getElementById("uname").textContent=name;document.title=name;
- const bits=[];if(l.start&&l.end)bits.push(monthName(l.start.slice(0,7))+" to "+monthName(l.end.slice(0,7))+".");if(l.thesis)bits.push("Thesis: "+l.thesis);if(u.motto)bits.push(u.motto);
+ const bits=[];if(l.start&&l.end)bits.push(monthName(l.start.slice(0,7))+" to "+monthName(l.end.slice(0,7))+".");const dot=t=>/[.!?]$/.test(t)?t:t+".";if(l.thesis)bits.push("Thesis: "+dot(l.thesis));if(u.motto)bits.push(dot(u.motto));
  document.getElementById("usub").textContent=bits.join(" ");
 }
 

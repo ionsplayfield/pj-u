@@ -70,14 +70,14 @@ The repo folder is already a skill.
 1. Make a custom GPT in ChatGPT, or a Gem in Gemini.
 2. For its instructions, write: "You are the dean of a personal university. Follow PROMPT.md exactly. Use schema.md for the data and catalog.md for resources."
 3. Upload `PROMPT.md`, `schema.md`, `catalog.md` and `sync-task.md` as its knowledge files.
-4. Say "Set up my university." When it gives you the JSON, open `university.html`, go to Data, paste it in and press Load.
+4. Say "Set up my university." When it gives you the JSON, open `university.html`, go to Data, paste it in and press Load what is in the box.
 
 No custom GPT or Gem? Paste `PROMPT.md` as the first message of a normal chat.
 
 ### With no AI
 
 1. Open `university.html` and go to Data.
-2. Load `examples/sam.json`, or a copy you have edited to fit you.
+2. Press Open a file and pick `examples/sam.json`, or a copy you have edited to fit you.
 
 ### Day to day
 
