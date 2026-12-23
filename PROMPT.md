@@ -64,7 +64,7 @@ Every class has a `kind`: `lecture`, `practice`, `problem-set`, `studio` (making
 
 ### Choosing resources
 
-Use one main resource per course. Start from `catalog.md` if you have it. Otherwise go down this list and stop at the first one that fits their budget and how they learn:
+Use one main resource per course. Look in `catalog.md` first. It is a short starting list and it won't cover most subjects. When it has nothing that fits, go down this list and stop at the first one that fits their budget and how they learn:
 
 1. A full university course that is free to follow, with lectures and exercises.
 2. A well-known course platform, free or free to audit.
@@ -76,6 +76,7 @@ Rules for every course:
 - If they answered "both" to question 7, each core course's `goal` says what they will understand and what they will build.
 - Say who made it in `source`.
 - Only give a link you are sure exists. If you can search the web, check each link before you write it. If you cannot, leave the link out and name the resource in words.
+- If the resource isn't in `catalog.md`, tell the learner it hasn't been checked by anyone else yet, and suggest they send a resource report when the course ends, so it can be added.
 - Keep the total cost inside the budget from question 9, and show the cost of anything paid. Never sign them up for anything or buy anything.
 
 If the goal doesn't fit their hours, show the numbers: hours needed and hours available. Then offer two fixes: more time, or a smaller thesis.
