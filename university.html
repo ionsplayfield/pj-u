@@ -139,11 +139,11 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   <div class="sec"><h2>Up next</h2><p class="lede">What you are studying now, and the one thing to do next.</p><div class="grid" id="upnext"></div></div>
   <div class="sec"><h3>House rules</h3>
    <ul class="rules">
-    <li>Class time is protected, like the gym.</li>
-    <li>After a class, one word: in, watch-only or missed.</li>
-    <li>Low-energy day: watch-only. It counts.</li>
-    <li>A miss is written down. No make-up stacking.</li>
-    <li>Grades come from work only, never from attendance.</li>
+    <li>Treat class time like a gym session.</li>
+    <li>After each class, mark it in, watch-only or missed.</li>
+    <li>On a tired day, watch-only still counts.</li>
+    <li>If you miss a class, mark it and move on. Don't double up later.</li>
+    <li>Grades come from your work, never from attendance.</li>
    </ul></div>
  </section>
 
@@ -422,7 +422,7 @@ document.getElementById("bShare").addEventListener("click",async()=>{
  const out=D.reviews.filter(r=>r&&safeUrl(r.url)).map(r=>({url:safeUrl(r.url),subject:String(r.subject||"").slice(0,60),useful:Number(r.useful)||null,finished:!!r.finished,hours:Number(r.hours)||null,level:["too easy","right","too hard"].includes(r.level)?r.level:null,budget:/free/i.test(String(r.budget||""))?"free":r.budget?"paid":null}));
  if(!out.length){msg("No reviews with a link yet. Your AI adds one when a course ends.");return}
  const t=JSON.stringify(out,null,2);document.getElementById("jbox").value=t;
- try{await navigator.clipboard.writeText(t);msg("Copied "+out.length+" reviews. Paste them into a resource report on the kit's page.")}catch(_){document.getElementById("jbox").select();msg("Reviews are in the box. Copy them with Ctrl+C or Cmd+C.")}
+ try{await navigator.clipboard.writeText(t);msg("Copied "+out.length+" reviews. Paste them into a resource report on the P.J. U GitHub page.")}catch(_){document.getElementById("jbox").select();msg("Reviews are in the box. Copy them with Ctrl+C or Cmd+C.")}
 });
 document.getElementById("bIcs").addEventListener("click",()=>saveFile("university-classes.ics",ics(),"text/calendar"));
 document.getElementById("bImport").addEventListener("click",()=>take(document.getElementById("jbox").value));

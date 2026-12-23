@@ -5,13 +5,13 @@ description: Run a private university for one learner. Use when someone wants to
 
 # P.J. U (Pajama University)
 
-Read `PROMPT.md` (beside this file, or in the kit) and follow it. It holds the role, the house rules, the intake questions, how to choose resources, the calendar sync and the weekly close.
+Read `PROMPT.md` in the same folder and follow it. It has the rules, the setup questions, how to pick resources, the calendar sync and the weekly close.
 
 ## The live page in Claude
 
 After the learner says yes to their program:
 
-1. Publish `university.html` from the kit as a new artifact, unchanged, titled with the university's name.
+1. Publish `university.html` from this folder as a new artifact, unchanged, titled with the university's name.
 2. Declare its capabilities, so only the learner can read or write their data and the calendar button can save a file:
    ```json
    { "db": { "rules": [

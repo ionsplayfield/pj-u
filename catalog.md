@@ -1,10 +1,10 @@
 # Starter catalog for the dean
 
-A short list of well-known resources the AI can start from when it builds a program. It is a starting point, not a limit. The AI should still match the learner's budget and the way they learn, and it may pick something better.
+Well-known resources the AI can start from when it builds a program. It can pick others if they suit the learner's budget or way of learning better.
 
 Links checked 23 Dec 2026. Links go stale. If the AI can search the web, it should re-check a link before it puts it in a learner's file.
 
-Budget key: **free**, **audit** (free to watch, paid for the certificate or graded work), **paid**.
+Cost key: free; audit means free to watch, paid for the certificate or graded work; paid.
 
 ## Whole curricula (to borrow a structure from)
 
@@ -79,10 +79,10 @@ Budget key: **free**, **audit** (free to watch, paid for the certificate or grad
 
 ## Physical and practical skills
 
-A sport, driving, cooking, a craft or an instrument is learned by doing it with feedback. The AI should not pretend a video course is enough. Instead:
+A sport, driving, cooking, a craft or an instrument is learned by doing it and getting feedback. A video course alone won't do it. So:
 
-- **Find the real thing first:** a recognized school, coach, club or class near the learner. The AI can help them search, but never books or pays.
-- **Practice classes in between:** short, specific drills the coach set, or that a well-known guide recommends.
-- **Measured checks:** a lap time, a recorded attempt, a dish cooked to a recipe, a piece played through, judged against a standard set before the attempt.
-- **Video for technique only,** and from people with real credentials in the skill.
-- **Safety first** for anything with risk (motorsport, climbing, martial arts): training with qualified people comes before solo practice.
+- Start with a proper school, coach, club or class near the learner. The AI can help search, but never books or pays.
+- Between sessions, book practice classes with short drills the coach set or a trusted guide recommends.
+- Check progress with something measured: a lap time, a recorded attempt, a dish cooked to a recipe, a piece played through. Set the standard before the attempt.
+- Use video only for technique, from people qualified in the skill.
+- For anything risky, like motorsport, climbing or martial arts, train with qualified people before practising alone.
