@@ -6,7 +6,7 @@ It runs in Claude, ChatGPT, Gemini, or with no AI at all. One web page shows you
 
 ![The P.J. U page for Sam, a made-up learner: this week's classes, grades and what's up next](docs/screenshot.png)
 
-Draft 0.3.
+Draft 0.4.
 
 ## What you get
 
@@ -27,6 +27,7 @@ P.J. U copies six things from a real university:
 - `schema.md` describes `university.json`, the one file that holds your university.
 - `sync-task.md` is a daily check-in for AIs that can run on a schedule.
 - `SKILL.md` lets the whole folder work as a Claude skill.
+- `index.html` is a short start page for people who have never used GitHub.
 - `examples/` has Sam, a made-up learner halfway through a data analyst program. Open `examples/sam.html` to see it.
 - `tools/build.py` puts a `university.json` into the page.
 - `CONTRIBUTING.md` and `.github/` cover reviews, resource reports and a weekly dead-link check.
@@ -39,7 +40,7 @@ You don't need to download anything or know any code. Open a new chat in Claude,
 Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.
 ```
 
-The AI needs web access for this. If it can't open the link, use one of the setups below.
+It starts with five short questions. The AI needs web access for this. If it can't open the link, use one of the setups below.
 
 ## Install
 
@@ -56,7 +57,7 @@ There is nothing to build. P.J. U is text files and one web page.
 3. Add `university.html`, `schema.md`, `catalog.md`, `sync-task.md` and `SKILL.md` as Project files.
 4. Start a chat and say "Set up my university."
 
-Claude asks the setup questions one at a time and suggests a program. Once you agree, it makes your page with its own private database. After that, its updates show on the page by themselves, and the marks you tap reach Claude. If your calendar is connected, it books your classes and keeps them in step when you move one. If it can run scheduled tasks, it checks in each day.
+Claude asks the setup questions one at a time (five for the quick setup, fourteen for the full one) and suggests a program. Once you agree, it makes your page with its own private database. After that, its updates show on the page by themselves, and the marks you tap reach Claude. If your calendar is connected, it books your classes and keeps them in step when you move one. If it can run scheduled tasks, it checks in each day.
 
 ### Claude, as a skill
 

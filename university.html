@@ -90,6 +90,7 @@ table.gt{border-collapse:collapse;width:100%}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .tools input[type=search]{flex:1 1 260px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 12px}
 textarea{width:100%;min-height:260px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:12px}
+#demobar{background:var(--ink);color:var(--bg);padding:10px 16px;text-align:center;font-size:15px}
 #msg{display:none;position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 16px;text-align:center;font-weight:600}
 dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
@@ -103,6 +104,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 </head>
 <body>
 <div id="msg" role="status"></div>
+<div id="demobar" hidden>This is an example with a made-up learner. Tap anything. Nothing is saved.</div>
 <header class="band">
  <div class="wrap">
   <div class="top">
@@ -220,7 +222,9 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <script>
 {
 const KEY="personal-university:v1";
-const store={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v);return true}catch(_){return false}},del(){try{localStorage.removeItem(KEY)}catch(_){}}};
+// ?demo=YYYY-MM-DD shows the page as it looked that day. Nothing tapped is saved.
+const DEMO=(/[?&]demo=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.search)||[])[1]||"";
+const store=DEMO?{get:()=>null,set:()=>true,del(){}}:{get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v);return true}catch(_){return false}},del(){try{localStorage.removeItem(KEY)}catch(_){}}};
 let D=null;
 function blank(){return {kit:"personal-university",version:1,university:{},learner:{},rules:{weekTarget:3},groups:[],terms:[],courses:[],modules:[],classes:[],marks:{},checks:[],reviews:[]}}
 function norm(o){const b=blank();o=o&&typeof o==="object"?o:{};for(const k in b){if(o[k]==null)o[k]=b[k]}
@@ -242,13 +246,14 @@ const safeColor=c=>typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:"#6b1d2f
 const isDay=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const hm=(s,d)=>typeof s==="string"&&/^\d{2}:\d{2}$/.test(s)?s:d;
 const pad=n=>String(n).padStart(2,"0");
+const now=()=>DEMO?new Date(DEMO+"T18:30:00"):new Date();
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const day=s=>{const d=parse(s);return DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]};
 const monthName=s=>{const [y,m]=String(s).split("-").map(Number);return m?MON[m-1]+" "+y:s};
 const monday=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
-const nowHM=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+const nowHM=()=>{const d=now();return pad(d.getHours())+":"+pad(d.getMinutes())};
 const own=o=>Object.assign(Object.create(null),o); // lookups on data values must not reach built-in names
 const MARK=own({in:"Attended",watch:"Watch-only",missed:"Missed"});
 const counts=m=>m==="in"||m==="watch";
@@ -266,7 +271,7 @@ function ring(p){const r=16,c=2*Math.PI*r,v=Math.max(0,Math.min(1,Number(p)||0))
 const courses=()=>D.courses.filter(c=>c&&c.id);
 const courseById=id=>courses().find(c=>c.id===id);
 function classList(){return D.classes.filter(c=>c&&c.id&&isDay(c.date)&&!c.cancelled).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||"")))}
-function stateOf(c){const mk=D.marks[c.id];if(mk&&MARK[mk.mark])return mk.mark;const t=ymd(new Date());if(c.date<t||(c.date===t&&(c.end||"23:59")<=nowHM()))return "due";if(c.date===t)return "today";return "ahead"}
+function stateOf(c){const mk=D.marks[c.id];if(mk&&MARK[mk.mark])return mk.mark;const t=ymd(now());if(c.date<t||(c.date===t&&(c.end||"23:59")<=nowHM()))return "due";if(c.date===t)return "today";return "ahead"}
 function weeks(list){const w={};list.forEach(c=>{const k=monday(c.date);(w[k]=w[k]||[]).push(c)});return w}
 function target(n){const t=Number(D.rules&&D.rules.weekTarget);return Math.min(n,t>0?t:n)}
 function streak(w,thisMon){let n=0;for(const k of Object.keys(w).filter(k=>k<=thisMon).sort().reverse()){const cs=w[k],att=cs.filter(c=>counts(stateOf(c))).length,open=cs.some(c=>["due","today","ahead"].includes(stateOf(c)));if(att>=target(cs.length))n++;else if(k===thisMon&&open)continue;else break}return n}
@@ -290,7 +295,7 @@ function vToday(list){
  const el=document.getElementById("week");
  if(!list.length){el.innerHTML='<div class="cls"><div class="t">No classes booked yet.</div><div class="st">Ask your AI to book this week, then load the file in the Data tab.</div></div>';document.getElementById("cnt").textContent="0";document.getElementById("cntl").textContent="this week"}
  else{
-  const w=weeks(list),thisMon=monday(ymd(new Date()));
+  const w=weeks(list),thisMon=monday(ymd(now()));
   const key=w[thisMon]?thisMon:(Object.keys(w).sort().find(k=>k>thisMon)||Object.keys(w).sort().pop());
   const cs=w[key],att=cs.filter(c=>counts(stateOf(c))).length;
   document.getElementById("cnt").textContent=att+" of "+cs.length;
@@ -350,7 +355,7 @@ function vGrades(){
 function vProgram(){
  const l=D.learner||{};
  document.getElementById("plede").textContent=[l.goal,l.when?"Classes: "+l.when+".":"",l.hoursPerWeek?"About "+l.hoursPerWeek+" hours a week.":""].filter(Boolean).join(" ");
- const mods=D.modules.filter(Boolean),cur=ymd(new Date()).slice(0,7),T=D.terms.filter(t=>t&&t.id);
+ const mods=D.modules.filter(Boolean),cur=ymd(now()).slice(0,7),T=D.terms.filter(t=>t&&t.id);
  document.getElementById("terms").innerHTML=T.length?T.map((t,i)=>{
   const nxt=T[i+1]?T[i+1].id:"9999",ms=mods.filter(m=>m.term===t.id).sort((a,b)=>(a.order||0)-(b.order||0)),d=ms.filter(m=>m.done).length;
   const now=cur>=t.id&&cur<nxt,last=i===T.length-1;
@@ -439,7 +444,7 @@ async function saveFile(name,text,type){
 }
 // Stable UIDs so a re-import updates events instead of duplicating them.
 function ics(){
- const t=ymd(new Date()),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ const t=ymd(now()),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
  const dt=(d,h)=>d.replace(/-/g,"")+"T"+hm(h,"09:00").replace(":","")+"00";
  const tx=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\r?\n/g,"\\n");
  const fold=l=>{const o=[];while(l.length>74){o.push(l.slice(0,74));l=" "+l.slice(74)}o.push(l);return o.join("\r\n")};
@@ -470,6 +475,7 @@ async function goLive(){
 }
 
 D=load();
+document.getElementById("demobar").hidden=!DEMO;
 setInterval(render,60000);
 route();
 goLive();

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P.J. U: your own university, run by an AI</title>
+<meta name="description" content="Choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work. Free and open source.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121014);--ink:light-dark(#1b1719,#f2eef0);--mut:light-dark(#62585c,#b5aaae);--line:light-dark(#e6dfe1,#37303a);--soft:light-dark(#f5f1f2,#1f1a21);--cl:#1f3a5f;--ac:light-dark(#0e7376,#3cc4c6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--cl);color:#fff;padding:clamp(36px,8vw,72px) 0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,9vw,60px)}
+h2{font-size:clamp(25px,5vw,32px);margin:44px 0 10px}
+header p{font-size:clamp(18px,3.6vw,21px);max-width:34em;margin:16px 0 26px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1f3a5f;font:600 17px system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 10px 0}
+.b.q{background:none;color:#fff}
+.b:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+ol,ul{padding-left:22px}li{margin:8px 0}
+.line{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+.line+.b{background:var(--cl);color:#fff;border-color:var(--cl)}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+a{color:var(--ac)}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:22px 0 40px;color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <h1>P.J. U</h1>
+ <p>Pajama University. You choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work.</p>
+ <a class="b" href="#start">Start mine</a><a class="b q" href="examples/sam.html?demo=2026-12-23">See an example</a>
+</div></header>
+<main class="w">
+ <h2 id="start">How to start</h2>
+ <ol>
+  <li>Copy the line below.</li>
+  <li>Open a new chat in Claude, ChatGPT or Gemini and paste it in.</li>
+  <li>Answer five short questions. The AI suggests a program, and nothing is set until you agree.</li>
+ </ol>
+ <div class="line" id="line">Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.</div>
+ <button type="button" class="b" id="copy">Copy the line</button><span id="ok" role="status"></span>
+ <p>If the AI says it can't open the link, turn on web search in that chat and try again. The <a href="https://github.com/ionsplayfield/pj-u#install">other ways to set it up</a> don't need it.</p>
+
+ <h2>What you get</h2>
+ <p>One page with your classes, attendance, grades and transcript. This is Sam, a made-up learner working toward a data project.</p>
+ <a href="examples/sam.html?demo=2026-12-23"><img src="docs/screenshot.png" width="1650" height="1140" alt="Sam's page: three classes this week, one attended, and a 3.00 GPA"></a>
+
+ <h2>Good to know</h2>
+ <ul>
+  <li>P.J. U is free. It works best in Claude, where the page updates by itself. In ChatGPT and Gemini you copy and paste once a week.</li>
+  <li>You set the budget for courses and books, and it can be zero.</li>
+  <li>If you miss a class, it is written down and you move on. It never lowers a grade.</li>
+  <li>This page collects nothing. What you tell your AI is covered by that company's own privacy terms.</li>
+  <li>An AI can get things wrong, including links and grades. It is a way to study, and it doesn't give you a real qualification.</li>
+ </ul>
+</main>
+<footer><div class="w">Open source on <a href="https://github.com/ionsplayfield/pj-u">GitHub</a>. An early draft, and it helps to hear what confused you: <a href="https://github.com/ionsplayfield/pj-u/issues">tell us there</a>.</div></footer>
+<script>
+document.getElementById("copy").addEventListener("click",async()=>{
+ const el=document.getElementById("line"),ok=document.getElementById("ok");
+ try{await navigator.clipboard.writeText(el.textContent);ok.textContent="Copied."}
+ catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent="Selected. Now copy it."}
+});
+</script>
+</body>
+</html>
