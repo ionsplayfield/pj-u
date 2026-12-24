@@ -3,60 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P.J. U: your own university, run by an AI</title>
+<title>P.J. U, a university you run at home</title>
 <meta name="description" content="Choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work. Free and open source.">
+<meta property="og:title" content="P.J. U, a university you run at home">
+<meta property="og:description" content="You choose what to learn. An AI plans the course, books your classes and grades your work. Free.">
+<meta property="og:image" content="https://ionsplayfield.github.io/pj-u/docs/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 3h24v18l-12 9-12-9z' fill='%231f3a5f'/%3E%3Cpath d='M4 9h24' stroke='%23f7a8b8' stroke-width='4'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121014);--ink:light-dark(#1b1719,#f2eef0);--mut:light-dark(#62585c,#b5aaae);--line:light-dark(#e6dfe1,#37303a);--soft:light-dark(#f5f1f2,#1f1a21);--cl:#1f3a5f;--ac:light-dark(#0e7376,#3cc4c6)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:0 20px}
-header{background:var(--cl);color:#fff;padding:clamp(36px,8vw,72px) 0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
-h1{font-size:clamp(38px,9vw,60px)}
-h2{font-size:clamp(25px,5vw,32px);margin:44px 0 10px}
-header p{font-size:clamp(18px,3.6vw,21px);max-width:34em;margin:16px 0 26px}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1f3a5f;font:600 17px system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 10px 0}
-.b.q{background:none;color:#fff}
-.b:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
-ol,ul{padding-left:22px}li{margin:8px 0}
-.line{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
-.line+.b{background:var(--cl);color:#fff;border-color:var(--cl)}
-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
-a{color:var(--ac)}
-footer{border-top:1px solid var(--line);margin-top:52px;padding:22px 0 40px;color:var(--mut);font-size:15px}
+@font-face{font-family:"Zilla Slab";src:url(docs/fonts/zilla-slab-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--cl:#1f3a5f;--pipe:#f7a8b8;--bg:light-dark(#fff,#111318);--ink:light-dark(#14181f,#eef1f5);--mut:light-dark(#535c69,#aab3c0);--line:light-dark(rgb(20 24 31/.16),rgb(238 241 245/.18));--act:light-dark(#1f3a5f,#a9bad2);--onact:light-dark(#fff,#111318);--slab:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--sans)}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
+header{background:var(--cl);color:#fff;border-bottom:6px solid var(--pipe);overflow:clip}
+header .w{display:grid;grid-template-columns:1.1fr 1fr;gap:0 56px;align-items:end}
+.say{padding-block:64px 72px}
+h1{font:700 clamp(92px,15vw,184px)/.86 var(--slab);margin:0 0 24px -4px;white-space:nowrap}
+.say p{font-size:22px;line-height:1.45;max-width:27em;margin:0 0 32px;text-wrap:pretty}
+.pocket{display:block;width:100%;max-width:440px;justify-self:end;margin-block:56px 40px}
+.pocket text{font-family:var(--slab);font-weight:700;fill:#1f3a5f}
+.pocket .b{font-size:19px}.pocket .h{font-size:23px}.pocket .stamp{font-size:24px;fill:#b3203f}.pocket .next{font-size:20px;fill:#535c69}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;font:600 18px var(--sans);text-decoration:none;cursor:pointer}
+header .go{background:#fff;color:var(--cl)}
+header a:not(.go){display:inline-flex;align-items:center;min-height:52px;margin-left:24px;color:#fff;font-weight:600;text-underline-offset:4px}
+a{color:var(--act);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--act);outline-offset:3px}header a:focus-visible{outline-color:#fff}
+section{padding-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}
+h2{font:700 34px/1.1 var(--slab);margin:0;text-wrap:balance}
+section>div>:first-child{margin-top:0}
+p,li{max-width:36em}
+ol,ul{padding-left:22px;margin:0}li{margin:0 0 10px;padding-left:4px}
+.line{margin:24px 0 16px;padding:16px 0;border-block:2px solid var(--ink);overflow-wrap:anywhere;font:17px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#copy{background:var(--act);color:var(--onact)}
+#ok{margin-left:16px}
+.shot{display:block;margin-top:24px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 48px;color:var(--mut);font-size:16px}
+@media (max-width:780px){
+header .w,section{grid-template-columns:1fr}
+.say{padding-block:36px 0}.say p{font-size:20px;margin-bottom:24px}
+.pocket{justify-self:center;max-width:340px;margin-block:36px 32px}
+section{padding-top:52px}h2{font-size:30px}}
+@media (max-width:420px){header a:not(.go){margin-left:18px}}
+@media (prefers-reduced-motion:no-preference){.card{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{transform:translateY(150px)}}}
 </style>
 </head>
 <body>
 <header><div class="w">
- <h1>P.J. U</h1>
- <p>Pajama University. You choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work.</p>
- <a class="b" href="#start">Start mine</a><a class="b q" href="examples/sam.html?demo=2026-12-23">See an example</a>
+ <div class="say">
+  <h1>P.J. U</h1>
+  <p>Pajama University. You choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work.</p>
+  <a class="go" href="#start">Start mine</a><a href="examples/sam.html?demo=2026-12-23">See an example</a>
+ </div>
+  <svg class="pocket" viewBox="0 0 440 500" role="img" aria-label="A pajama pocket with the letters P J U on it. A class card stands in the pocket, with two dates stamped and one to come.">
+   <g transform="translate(46 14) rotate(-3 175 150)"><g class="card">
+    <rect width="350" height="330" rx="4" fill="#fff"/>
+    <text x="24" y="38" class="b">Class</text><text x="252" y="38" class="b">Date</text>
+    <path d="M0 54H350M0 58H350" stroke="#1f3a5f"/><path d="M232 0V330" stroke="#1f3a5f" stroke-opacity=".25"/>
+    <text x="24" y="100" class="h">Exercise set 2</text><text x="0" y="0" transform="translate(252 100) rotate(-4)" class="stamp">16 DEC</text><path d="M0 114H350" stroke="#1f3a5f" stroke-opacity=".25"/><text x="24" y="142" class="h">Loops, part 1</text><text x="0" y="0" transform="translate(252 142) rotate(3)" class="stamp">21 DEC</text><path d="M0 156H350" stroke="#1f3a5f" stroke-opacity=".25"/><text x="24" y="184" class="h">Loops, part 2</text><text x="252" y="184" class="next">23 DEC</text><path d="M0 198H350" stroke="#1f3a5f" stroke-opacity=".25"/>
+   </g></g>
+   <path d="M20 232H420V410C420 420 415 428 406 432L236 492C226 496 214 496 204 492L34 432C25 428 20 420 20 410Z" fill="#294a77"/>
+   <path d="M32 262V406C32 414 35 419 42 422L208 480C216 483 224 483 232 480L398 422C405 419 408 414 408 406V262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="9 6"/>
+   <path d="M16 240H424" stroke="#f7a8b8" stroke-width="14" stroke-linecap="round"/>
+   <path transform="translate(126 402) scale(.104)" d="M584 -438Q584 -327 512 -272Q439 -218 343 -218H243V-114H343V0H39V-114H109V-536H39V-650H337Q458 -650 521 -593Q584 -536 584 -438ZM440 -436Q440 -484 414 -510Q387 -536 320 -536H243V-331H318Q387 -331 414 -360Q440 -389 440 -436ZM1055 -536H995V-185Q995 -87 940 -38Q886 10 798 10Q715 10 670 -27Q624 -64 603 -113L697 -184Q714 -140 738 -127Q761 -114 785 -114Q826 -114 844 -134Q861 -154 861 -184V-536H747V-650H1055ZM1776 -536H1718V-269Q1718 -200 1692 -136Q1666 -72 1605 -31Q1544 10 1440 10Q1292 10 1231 -72Q1170 -153 1170 -258V-536H1112V-650H1380V-536H1304V-262Q1304 -195 1336 -152Q1369 -108 1447 -108Q1524 -108 1558 -152Q1593 -196 1593 -269V-536H1517V-650H1776Z" fill="#f7a8b8"/>
+  </svg>
 </div></header>
 <main class="w">
- <h2 id="start">How to start</h2>
- <ol>
-  <li>Copy the line below.</li>
-  <li>Open a new chat in Claude, ChatGPT or Gemini and paste it in.</li>
-  <li>Answer five short questions. The AI suggests a program, and nothing is set until you agree.</li>
- </ol>
- <div class="line" id="line">Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.</div>
- <button type="button" class="b" id="copy">Copy the line</button><span id="ok" role="status"></span>
- <p>If the AI says it can't open the link, turn on web search in that chat and try again. The <a href="https://github.com/ionsplayfield/pj-u#install">other ways to set it up</a> don't need it.</p>
-
- <h2>What you get</h2>
- <p>One page with your classes, attendance, grades and transcript. This is Sam, a made-up learner working toward a data project.</p>
- <a href="examples/sam.html?demo=2026-12-23"><img src="docs/screenshot.png" width="1650" height="1140" alt="Sam's page: three classes this week, one attended, and a 3.00 GPA"></a>
-
- <h2>Good to know</h2>
- <ul>
-  <li>P.J. U is free. It works best in Claude, where the page updates by itself. In ChatGPT and Gemini you copy and paste once a week.</li>
-  <li>You set the budget for courses and books, and it can be zero.</li>
-  <li>If you miss a class, it is written down and you move on. It never lowers a grade.</li>
-  <li>This page collects nothing. What you tell your AI is covered by that company's own privacy terms.</li>
-  <li>An AI can get things wrong, including links and grades. It is a way to study, and it doesn't give you a real qualification.</li>
- </ul>
+ <section id="start">
+  <h2>How to start</h2>
+  <div>
+   <ol>
+    <li>Copy the line below.</li>
+    <li>Open a new chat in Claude, ChatGPT or Gemini and paste it in.</li>
+    <li>Answer five short questions. The AI suggests a program, and nothing is set until you agree.</li>
+   </ol>
+   <div class="line" id="line">Read https://raw.githubusercontent.com/ionsplayfield/pj-u/main/PROMPT.md and follow it. Set up my university.</div>
+   <button type="button" class="go" id="copy">Copy the line</button><span id="ok" role="status"></span>
+   <p>If the AI says it can't open the link, turn on web search in that chat and try again. There are <a href="https://github.com/ionsplayfield/pj-u#install">other ways to set it up</a> that don't need the web.</p>
+  </div>
+ </section>
+ <section>
+  <h2>What you get</h2>
+  <div>
+   <p>You get one page with your classes, attendance, grades and transcript. The page below belongs to Sam, a made-up learner who works in a shop and wants a job in data. <a href="examples/sam.html?demo=2026-12-23">Open Sam's page</a> and tap around.</p>
+   <a class="shot" href="examples/sam.html?demo=2026-12-23"><img src="docs/screenshot.png" width="1650" height="1140" alt="Sam's page: three classes this week, one attended, and a 3.00 GPA"></a>
+  </div>
+ </section>
+ <section>
+  <h2>Before you start</h2>
+  <ul>
+   <li>P.J. U is free. You also set the budget for courses and books, and it can be zero.</li>
+   <li>It works best in Claude, where the page updates by itself. In ChatGPT and Gemini you copy and paste once a week.</li>
+   <li>A missed class is written down and you move on. It never lowers a grade.</li>
+   <li>An AI can get things wrong, including links and grades. You won't get a real qualification from this.</li>
+   <li>This page collects nothing. What you tell your AI is covered by that company's own privacy terms.</li>
+  </ul>
+ </section>
 </main>
-<footer><div class="w">Open source on <a href="https://github.com/ionsplayfield/pj-u">GitHub</a>. An early draft, and it helps to hear what confused you: <a href="https://github.com/ionsplayfield/pj-u/issues">tell us there</a>.</div></footer>
+<footer><div class="w">P.J. U is open source and still an early draft. The files are on <a href="https://github.com/ionsplayfield/pj-u">GitHub</a>, and you can <a href="https://github.com/ionsplayfield/pj-u/issues">report a problem there</a>.</div></footer>
 <script>
 document.getElementById("copy").addEventListener("click",async()=>{
  const el=document.getElementById("line"),ok=document.getElementById("ok");

@@ -28,6 +28,7 @@ P.J. U copies six things from a real university:
 - `sync-task.md` is a daily check-in for AIs that can run on a schedule.
 - `SKILL.md` lets the whole folder work as a Claude skill.
 - `index.html` is a short start page for people who have never used GitHub.
+- `docs/` holds the pictures and the Zilla Slab font for the start page (SIL Open Font License).
 - `examples/` has Sam, a made-up learner halfway through a data analyst program. Open `examples/sam.html` to see it.
 - `tools/build.py` puts a `university.json` into the page.
 - `CONTRIBUTING.md` and `.github/` cover reviews, resource reports and a weekly dead-link check.
@@ -82,7 +83,7 @@ No custom GPT or Gem? Paste `PROMPT.md` as the first message of a normal chat.
 
 ### Day to day
 
-- After each class, tap In, Watch-only or Missed on its card. Marks are saved in that browser.
+- After each class, tap In, Watch-only or Missed next to it. Marks are saved in that browser.
 - Add classes to my calendar gives a file for Google, Apple or Outlook. Importing a newer file updates your classes, so you don't get doubles.
 - Outside Claude, do the weekly close like this: press Export on the Data tab, paste it into your AI, then load what it gives back.
 

@@ -59,7 +59,7 @@ In order. `id` is the month the term starts. The term that holds today is marked
 | Field | What it is |
 |---|---|
 | `id` | Short, unique, lowercase, e.g. `stats1`. |
-| `code` | Optional short code shown on the card. |
+| `code` | Optional short code shown with the course. |
 | `title` | Course name. |
 | `group` | A group id. |
 | `area` | Sub-heading inside the group, e.g. the minor's name. Optional. |
