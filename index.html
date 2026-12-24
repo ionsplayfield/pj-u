@@ -17,11 +17,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--sans)}
 .w{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
 header{background:var(--cl);color:#fff;border-bottom:6px solid var(--pipe);overflow:clip}
-header .w{display:grid;grid-template-columns:1.1fr 1fr;gap:0 56px;align-items:end}
+header{position:relative}.shirt{position:absolute;top:0;left:50%;margin-left:-160px;width:320px;height:480px;overflow:visible}header .w{position:relative;max-width:1260px}
+header .w{display:grid;grid-template-columns:1fr 1fr;gap:0 160px;align-items:end}
 .say{padding-block:64px 72px}
 h1{font:700 clamp(92px,15vw,184px)/.86 var(--slab);margin:0 0 24px -4px;white-space:nowrap}
-.say p{font-size:22px;line-height:1.45;max-width:27em;margin:0 0 32px;text-wrap:pretty}
-.pocket{display:block;width:100%;max-width:440px;justify-self:end;margin-block:56px 40px}
+.say p{font-size:21px;line-height:1.45;max-width:23em;margin:0 0 32px;text-wrap:pretty}
+.pocket{display:block;width:100%;max-width:410px;justify-self:end;margin-block:56px 40px}
 .pocket text{font-family:var(--slab);font-weight:700;font-variant-numeric:lining-nums;fill:#1f3a5f}
 .pocket .b{font-size:19px}.pocket .h{font-size:23px}.pocket .stamp{font-size:24px;fill:#b3203f}.pocket .next{font-size:20px;fill:#535c69}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;font:600 18px var(--sans);text-decoration:none;cursor:pointer}
@@ -40,6 +41,7 @@ ol,ul{padding-left:22px;margin:0}li{margin:0 0 10px;padding-left:4px}
 .shot{display:block;margin-top:24px}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:80px;padding:24px 0 48px;color:var(--mut);font-size:16px}
+@media (max-width:1180px){.shirt{display:none}header .w{gap:0 56px}}
 @media (max-width:780px){
 header .w,section{grid-template-columns:1fr}
 .say{padding-block:36px 0}.say p{font-size:20px;margin-bottom:24px}
@@ -50,7 +52,16 @@ section{padding-top:52px}h2{font-size:30px}}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header>
+ <svg class="shirt" viewBox="0 0 400 600" aria-hidden="true">
+  <path d="M182 128V1200H218V128Z" fill="#294a77"/>
+  <path d="M182 128V1200" stroke="#f7a8b8" stroke-width="5"/>
+  <path d="M70 0C92 34 150 100 200 150C250 100 308 34 330 0Z" fill="#172c49"/>
+  <path d="M70 -4L18 62L74 84L64 118L200 150C150 104 104 50 70 -4ZM330 -4L382 62L326 84L336 118L200 150C250 104 296 50 330 -4Z" fill="#294a77" stroke="#f7a8b8" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#fff"><circle cx="200" cy="206" r="10"/><circle cx="200" cy="326" r="10"/><circle cx="200" cy="446" r="10"/></g>
+  <g fill="#1f3a5f"><circle cx="196.500" cy="206" r="1.800"/><circle cx="203.500" cy="206" r="1.800"/><circle cx="196.500" cy="326" r="1.800"/><circle cx="203.500" cy="326" r="1.800"/><circle cx="196.500" cy="446" r="1.800"/><circle cx="203.500" cy="446" r="1.800"/></g>
+ </svg>
+ <div class="w">
  <div class="say">
   <h1>P.J. U</h1>
   <p>Pajama University. You choose what to learn and how much time you have. An AI plans the course, books your classes, keeps a register and grades your work.</p>
