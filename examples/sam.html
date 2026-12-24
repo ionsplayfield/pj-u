@@ -701,6 +701,8 @@ function save(){if(!store.set(JSON.stringify({src:FP,data:D})))msg("This browser
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
 const safeColor=c=>typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:"#6b1d2f";
+const isDay=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const hm=(s,d)=>typeof s==="string"&&/^\d{2}:\d{2}$/.test(s)?s:d;
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -709,7 +711,8 @@ const day=s=>{const d=parse(s);return DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.
 const monthName=s=>{const [y,m]=String(s).split("-").map(Number);return m?MON[m-1]+" "+y:s};
 const monday=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
 const nowHM=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
-const MARK={in:"Attended",watch:"Watch-only",missed:"Missed"};
+const own=o=>Object.assign(Object.create(null),o); // lookups on data values must not reach built-in names
+const MARK=own({in:"Attended",watch:"Watch-only",missed:"Missed"});
 const counts=m=>m==="in"||m==="watch";
 const STATUS={passed:"Passed",live:"Studying now",term:"Booked term",later:"Later",parked:"Parked"};
 
@@ -724,7 +727,7 @@ function ring(p){const r=16,c=2*Math.PI*r,v=Math.max(0,Math.min(1,Number(p)||0))
 
 const courses=()=>D.courses.filter(c=>c&&c.id);
 const courseById=id=>courses().find(c=>c.id===id);
-function classList(){return D.classes.filter(c=>c&&c.id&&c.date&&!c.cancelled).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||"")))}
+function classList(){return D.classes.filter(c=>c&&c.id&&isDay(c.date)&&!c.cancelled).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||"")))}
 function stateOf(c){const mk=D.marks[c.id];if(mk&&MARK[mk.mark])return mk.mark;const t=ymd(new Date());if(c.date<t||(c.date===t&&(c.end||"23:59")<=nowHM()))return "due";if(c.date===t)return "today";return "ahead"}
 function weeks(list){const w={};list.forEach(c=>{const k=monday(c.date);(w[k]=w[k]||[]).push(c)});return w}
 function target(n){const t=Number(D.rules&&D.rules.weekTarget);return Math.min(n,t>0?t:n)}
@@ -778,7 +781,7 @@ function vRegister(list){
 
 const LET=[[90,"A",4],[80,"B",3],[70,"C",2],[60,"D",1],[0,"F",0]];
 const letter=n=>LET.find(([m])=>n>=m);
-const CHK={pass:100,half:50,fail:0};
+const CHK=own({pass:100,half:50,fail:0});
 function latestChecks(cid){const by={};D.checks.filter(k=>k&&k.course===cid&&CHK[k.result]!=null).sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(k=>by[k.title||k.date]=k);return Object.values(by)}
 function gradeOf(c){
  const ch=latestChecks(c.id);if(!ch.length)return null;
@@ -899,12 +902,12 @@ async function saveFile(name,text,type){
 // Stable UIDs so a re-import updates events instead of duplicating them.
 function ics(){
  const t=ymd(new Date()),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
- const dt=(d,h)=>d.replace(/-/g,"")+"T"+(h||"09:00").replace(":","")+"00";
+ const dt=(d,h)=>d.replace(/-/g,"")+"T"+hm(h,"09:00").replace(":","")+"00";
  const tx=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\r?\n/g,"\\n");
  const fold=l=>{const o=[];while(l.length>74){o.push(l.slice(0,74));l=" "+l.slice(74)}o.push(l);return o.join("\r\n")};
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//personal-university//kit//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:"+tx((D.university&&D.university.name)||"University")];
  classList().filter(c=>c.date>=t).forEach(c=>{
-  const end=c.end||(()=>{const [h,m]=(c.start||"09:00").split(":").map(Number);return pad((h+1)%24)+":"+pad(m)})();
+  const end=hm(c.end,"")||(()=>{const [h,m]=hm(c.start,"09:00").split(":").map(Number);return pad((h+1)%24)+":"+pad(m)})();
   L.push("BEGIN:VEVENT","UID:"+tx(c.id)+"@personal-university","DTSTAMP:"+stamp,"DTSTART:"+dt(c.date,c.start),"DTEND:"+dt(c.date,end),"SUMMARY:"+tx("Class: "+c.title),
    "DESCRIPTION:"+tx([c.todo,safeUrl(c.url),"uni:"+c.id].filter(Boolean).join("\n")),"END:VEVENT");
  });
